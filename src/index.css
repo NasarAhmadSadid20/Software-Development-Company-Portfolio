@@ -1,0 +1,635 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+/* =========================================================
+   BASE
+========================================================= */
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    @apply text-gray-900 bg-white;
+  }
+
+  body.dark {
+    @apply bg-gray-950 text-gray-100;
+  }
+
+  img {
+    max-width: 100%;
+    display: block;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+
+/* =========================================================
+   FADE UP ANIMATION
+========================================================= */
+
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  opacity: 0;
+  animation: fadeUp 0.6s ease-out forwards;
+}
+
+
+/* =========================================================
+   LOGO SCROLL
+========================================================= */
+
+@keyframes logoMove {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.logo-scroll {
+  display: flex;
+  width: max-content;
+  animation: logoMove 20s linear infinite;
+}
+
+.logo-scroll:hover {
+  animation-play-state: paused;
+}
+
+
+/* =========================================================
+   IMAGE FLOAT
+========================================================= */
+
+@keyframes imageFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.hero-photo-animation {
+  animation: imageFloat 4s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   HOME PHOTO FLOAT
+========================================================= */
+
+@keyframes homePhotoFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.home-photo-float {
+  animation: homePhotoFloat 3s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   PAGE ANIMATION
+========================================================= */
+
+@keyframes pageFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page {
+  animation: pageFade 0.6s ease-out;
+}
+
+
+/* =========================================================
+   SCROLL FADE UP
+========================================================= */
+
+.scroll-fade-up {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity 0.5s ease-out,
+    transform 1s ease-out;
+}
+
+.scroll-fade-up.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* =========================================================
+   DARK MODE
+========================================================= */
+
+.dark {
+  background-color: #111827;
+  color: #f3f4f6;
+}
+
+.dark body {
+  background-color: #111827;
+  color: #f3f4f6;
+}
+
+
+/* White */
+
+.dark .bg-white {
+  background-color: #1f2937 !important;
+}
+
+
+/* Gray 50 */
+
+.dark .bg-gray-50 {
+  background-color: #111827 !important;
+}
+
+
+/* Gray 100 */
+
+.dark .bg-gray-100 {
+  background-color: #1f2937 !important;
+}
+
+
+/* Gray 900 */
+
+.dark .bg-gray-900 {
+  background-color: #0f172a !important;
+}
+
+
+/* Text */
+
+.dark .text-gray-900 {
+  color: #f3f4f6 !important;
+}
+
+.dark .text-gray-700 {
+  color: #d1d5db !important;
+}
+
+.dark .text-gray-600 {
+  color: #9ca3af !important;
+}
+
+.dark .text-gray-500 {
+  color: #6b7280 !important;
+}
+
+.dark .text-black {
+  color: #f3f4f6 !important;
+}
+
+
+/* Borders */
+
+.dark .border-gray-100 {
+  border-color: #374151 !important;
+}
+
+.dark .border-gray-200 {
+  border-color: #374151 !important;
+}
+
+.dark .border-gray-300 {
+  border-color: #4b5563 !important;
+}
+
+
+/* Shadows */
+
+.dark .shadow-sm,
+.dark .shadow-md,
+.dark .shadow-lg,
+.dark .shadow-xl,
+.dark .shadow-2xl {
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5) !important;
+}
+
+
+/* Inputs */
+
+.dark input,
+.dark textarea,
+.dark select {
+  background-color: #1f2937 !important;
+  color: #f3f4f6 !important;
+  border-color: #374151 !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #6b7280 !important;
+}
+
+
+/* Blue backgrounds */
+
+.dark .bg-blue-50 {
+  background-color: #1e3a5f !important;
+}
+
+.dark .bg-blue-100 {
+  background-color: #1e3a5f !important;
+}
+
+
+/* Blue text */
+
+.dark .text-blue-600 {
+  color: #60a5fa !important;
+}
+
+.dark .text-blue-500 {
+  color: #60a5fa !important;
+}
+
+
+/* Hover */
+
+.dark .hover\:bg-gray-50:hover {
+  background-color: #1f2937 !important;
+}
+
+.dark .hover\:bg-gray-100:hover {
+  background-color: #374151 !important;
+}
+
+.dark .hover\:bg-gray-200:hover {
+  background-color: #4b5563 !important;
+}
+
+
+/* Gradients */
+
+.dark .from-blue-600 {
+  --tw-gradient-from: #1e40af !important;
+}
+
+.dark .to-indigo-800 {
+  --tw-gradient-to: #312e81 !important;
+}
+
+.dark .via-blue-700 {
+  --tw-gradient-to: #1d4ed8 !important;
+}
+
+.dark .from-blue-700 {
+  --tw-gradient-from: #1e40af !important;
+}
+
+.dark .to-indigo-700 {
+  --tw-gradient-to: #312e81 !important;
+}
+
+
+/* =========================================================
+   TEAM CAROUSEL
+========================================================= */
+
+.team-grid {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #9ca3af transparent;
+}
+
+.team-grid::-webkit-scrollbar {
+  height: 6px;
+}
+
+.team-grid::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.team-grid::-webkit-scrollbar-thumb {
+  background: #9ca3af;
+  border-radius: 999px;
+}
+
+.team-grid::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
+
+
+/* Hide scrollbar */
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+
+/* =========================================================
+   SELECTION
+========================================================= */
+
+::selection {
+  background-color: #2563eb;
+  color: white;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+  .team-grid {
+    scrollbar-width: none;
+  }
+
+  .team-grid::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =========================================================
+   PORTFOLIO ANIMATIONS
+   ========================================================= */
+
+/* Main fade up */
+@keyframes portfolioFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.portfolio-fade-up {
+  opacity: 0;
+  animation: portfolioFadeUp 0.7s ease-out forwards;
+}
+
+
+/* Header animation */
+.portfolio-header-animation {
+  animation: portfolioFadeUp 0.8s ease-out forwards;
+}
+
+
+/* Header delays */
+.portfolio-delay-1 {
+  animation-delay: 0.12s;
+}
+
+.portfolio-delay-2 {
+  animation-delay: 0.24s;
+}
+
+
+/* Portfolio cards */
+@keyframes portfolioCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.portfolio-card {
+  opacity: 0;
+  animation: portfolioCardIn 0.65s ease-out forwards;
+}
+
+
+/* Filter buttons */
+@keyframes filterButtonIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.portfolio-filter-button {
+  animation: filterButtonIn 0.45s ease-out forwards;
+}
+
+
+/* CTA */
+@keyframes portfolioCtaIn {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.portfolio-cta {
+  animation: portfolioCtaIn 0.8s ease-out forwards;
+}
+
+
+/* Image smooth zoom */
+.portfolio-card img {
+  will-change: transform;
+}
+
+
+/* Better performance */
+.portfolio-card,
+.portfolio-filter-button,
+.portfolio-cta {
+  will-change: transform, opacity;
+}
+
+
+/* Respect user's reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-card,
+  .portfolio-fade-up,
+  .portfolio-header-animation,
+  .portfolio-filter-button,
+  .portfolio-cta {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .portfolio-card,
+  .portfolio-card img,
+  .portfolio-filter-button,
+  .portfolio-cta {
+    transition: none !important;
+  }
+}
+
+
+/* =========================================================
+   PROJECT DETAIL ANIMATIONS
+========================================================= */
+
+@keyframes projectFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes projectFadeLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes projectFadeRight {
+  0% {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.project-fade-up {
+  opacity: 0;
+  animation: projectFadeUp 0.7s ease-out forwards;
+}
+
+.project-fade-left {
+  opacity: 0;
+  animation: projectFadeLeft 0.8s ease-out forwards;
+}
+
+.project-fade-right {
+  opacity: 0;
+  animation: projectFadeRight 0.8s ease-out forwards;
+}
+
+.project-delay-1 {
+  animation-delay: 0.1s;
+}
+
+.project-delay-2 {
+  animation-delay: 0.2s;
+}
+
+.project-delay-3 {
+  animation-delay: 0.3s;
+}
+
+.project-delay-4 {
+  animation-delay: 0.4s;
+}
+
+.project-delay-5 {
+  animation-delay: 0.5s;
+}
+
+.project-delay-6 {
+  animation-delay: 0.6s;
+}
+
+.project-delay-7 {
+  animation-delay: 0.7s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-fade-up,
+  .project-fade-left,
+  .project-fade-right {
+    opacity: 1;
+    animation: none;
+  }
+}
